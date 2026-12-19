@@ -74,3 +74,23 @@ jobs:
           -v \
           clean \
           g8Test
+
+  generated-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          # sbt 2 needs JDK 17 or later.
+          java-version: "21"
+          distribution: "temurin"
+          cache: sbt
+      - uses: sbt/setup-sbt@v1
+      - uses: coursier/setup-action@v3
+
+      - name: "Generate a project from the template and build it with sbt 2"
+        env:
+          JVM_OPTS: ${{ env.GH_JVM_OPTS }}
+          SBT_OPTS: ${{ env.GH_SBT_OPTS }}
+        run: .github/scripts/test-generated-project.sh "${RUNNER_TEMP}/generated-project"

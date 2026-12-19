@@ -1,18 +1,18 @@
 logLevel := sbt.Level.Warn
 
-addSbtPlugin("com.github.sbt" % "sbt-ci-release" % "1.11.2")
+addSbtPlugin("com.github.sbt" % "sbt-ci-release" % "1.12.1")
 
-addSbtPlugin("org.wartremover" % "sbt-wartremover" % "3.6.2")
+addSbtPlugin("org.wartremover" % "sbt-wartremover" % "3.6.3")
 
-addSbtPlugin("ch.epfl.scala" % "sbt-scalafix"  % "0.14.3")
-addSbtPlugin("org.scalameta" % "sbt-scalafmt"  % "2.5.5")
-addSbtPlugin("org.scoverage" % "sbt-scoverage" % "2.2.2")
+addSbtPlugin("ch.epfl.scala" % "sbt-scalafix"  % "0.14.10")
+addSbtPlugin("org.scalameta" % "sbt-scalafmt"  % "2.6.2")
+addSbtPlugin("org.scoverage" % "sbt-scoverage" % "2.4.5")
 
-addSbtPlugin("org.scala-js"       % "sbt-scalajs"              % "1.22.0")
-addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.3.2")
+addSbtPlugin("org.scala-js"       % "sbt-scalajs"              % "1.23.0")
+addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.4.0")
 
-addSbtPlugin("org.scala-native"   % "sbt-scala-native"              % "0.5.12")
-addSbtPlugin("org.portable-scala" % "sbt-scala-native-crossproject" % "1.3.2")
+addSbtPlugin("org.scala-native"   % "sbt-scala-native"              % "0.5.13")
+addSbtPlugin("org.portable-scala" % "sbt-scala-native-crossproject" % "1.4.0")
 
 val sbtDevOopsVersion     = "3.9.0"
 addSbtPlugin("io.kevinlee" % "sbt-devoops-scala"     % sbtDevOopsVersion)
@@ -21,4 +21,4 @@ addSbtPlugin("io.kevinlee" % "sbt-devoops-github"    % sbtDevOopsVersion)
 
 addSbtPlugin("io.kevinlee" % "sbt-devoops-starter" % sbtDevOopsVersion)
 
-addSbtPlugin("org.typelevel" % "sbt-tpolecat" % "0.5.3")
+addSbtPlugin("org.typelevel" % "sbt-tpolecat" % "0.5.7")

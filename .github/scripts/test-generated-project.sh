@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Generates a project from this template with the giter8 CLI and builds it.
+# Usage: .github/scripts/test-generated-project.sh [work-dir]
+# Needs `cs` (coursier) and `sbt` on the PATH, and JDK 17 or later.
+
+set -euo pipefail
+
+giter8_version="0.18.0"
+expected_sbt_major="2"
+
+template_dir="$(cd "$(dirname "$0")/../.." && pwd)"
+work_dir="${1:-$(mktemp -d)}"
+mkdir -p "$work_dir"
+
+echo "Template: $template_dir"
+echo "Work dir: $work_dir"
+
+cd "$work_dir"
+cs launch "org.foundweekends.giter8:giter8_2.13:${giter8_version}" -- \
+  "file://${template_dir}" \
+  --github_username=test-user </dev/null
+
+cd repo-name
+
+if ! grep -Eq "^sbt\.version=${expected_sbt_major}\." project/build.properties; then
+  echo "ERROR: the generated project does not use sbt ${expected_sbt_major}.x:" >&2
+  cat project/build.properties >&2
+  exit 1
+fi
+
+if grep -rn '%%%' --include='*.scala' --include='*.sbt' . ; then
+  echo "ERROR: the generated project uses %%%, which sbt ${expected_sbt_major} does not have." >&2
+  exit 1
+fi
+
+git init -q
+sbt_log="$work_dir/sbt.log"
+sbt -batch "test; scalafmtSbtCheck; scalafmtCheckAll" 2>&1 | tee "$sbt_log"
+
+if grep -q 'Deprecation Warning' "$sbt_log"; then
+  echo "ERROR: the generated build uses an API that sbt ${expected_sbt_major} deprecates. See $sbt_log" >&2
+  exit 1
+fi
