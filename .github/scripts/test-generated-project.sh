@@ -41,3 +41,8 @@ if grep -q 'Deprecation Warning' "$sbt_log"; then
   echo "ERROR: the generated build uses an API that sbt ${expected_sbt_major} deprecates. See $sbt_log" >&2
   exit 1
 fi
+
+if grep -q 'several versions of the Scala standard library' "$sbt_log"; then
+  echo "ERROR: the classpath of the generated build has more than one Scala standard library. Check it with sbt \"reload plugins; dependencyTree\". See $sbt_log" >&2
+  exit 1
+fi
