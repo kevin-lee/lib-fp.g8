@@ -1,6 +1,5 @@
 import sbt.*
 import sbt.Keys.*
-import org.portablescala.sbtplatformdeps.PlatformDepsPlugin.autoImport.*
 import sbtcrossproject.CrossProject
 import scalafix.sbt.ScalafixPlugin.autoImport.*
 import scoverage.ScoverageKeys.*
@@ -44,37 +43,37 @@ object ProjectInfo {
 
     lazy val refined4sAll = Def.setting(
       List(
-        "io.kevinlee" %%% "refined4s-core" % props.Refined4sVersion,
-        "io.kevinlee" %%% "refined4s-cats" % props.Refined4sVersion,
+        "io.kevinlee" %% "refined4s-core" % props.Refined4sVersion,
+        "io.kevinlee" %% "refined4s-cats" % props.Refined4sVersion,
       )
     )
 
     lazy val cats = Def.setting(
-      "org.typelevel" %%% "cats-core" % props.CatsVersion,
+      "org.typelevel" %% "cats-core" % props.CatsVersion,
     )
 
     lazy val catsEffect = Def.setting(
       List(
-        "org.typelevel" %%% "cats-effect-std" % props.CatsEffectVersion,
+        "org.typelevel" %% "cats-effect-std" % props.CatsEffectVersion,
       )
     )
 
     lazy val kittens = Def.setting(
-      "org.typelevel" %%% "kittens" % props.KittensVersion
+      "org.typelevel" %% "kittens" % props.KittensVersion
     )
 
     object tests {
       lazy val hedgehog = Def.setting(
         List(
-          "qa.hedgehog" %%% "hedgehog-core"   % props.HedgehogVersion % Test,
-          "qa.hedgehog" %%% "hedgehog-runner" % props.HedgehogVersion % Test,
-          "qa.hedgehog" %%% "hedgehog-sbt"    % props.HedgehogVersion % Test,
+          "qa.hedgehog" %% "hedgehog-core"   % props.HedgehogVersion % Test,
+          "qa.hedgehog" %% "hedgehog-runner" % props.HedgehogVersion % Test,
+          "qa.hedgehog" %% "hedgehog-sbt"    % props.HedgehogVersion % Test,
         )
       )
 
       lazy val catsEffect = Def.setting(
         List(
-          "org.typelevel" %%% "cats-effect" % props.CatsEffectVersion % Test
+          "org.typelevel" %% "cats-effect" % props.CatsEffectVersion % Test
         )
       )
     }

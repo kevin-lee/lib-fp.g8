@@ -10,13 +10,13 @@ ThisBuild / developers := List(
     props.GitHubUsername,
     "$author_name$",
     "$author_email$",
-    url(s"https://github.com/\${props.GitHubUsername}"),
+    uri(s"https://github.com/\${props.GitHubUsername}"),
   )
 )
-ThisBuild / homepage := url(s"https://github.com/\${props.GitHubUsername}/\${props.RepoName}").some
+ThisBuild / homepage := uri(s"https://github.com/\${props.GitHubUsername}/\${props.RepoName}").some
 ThisBuild / scmInfo :=
   ScmInfo(
-    url(s"https://github.com/\${props.GitHubUsername}/\${props.RepoName}"),
+    uri(s"https://github.com/\${props.GitHubUsername}/\${props.RepoName}"),
     s"https://github.com/\${props.GitHubUsername}/\${props.RepoName}.git",
   ).some
 
