@@ -34,6 +34,25 @@ if grep -rn '%%%' --include='*.scala' --include='*.sbt' . ; then
 fi
 
 git init -q
+
+# Ignore the global Git ignore file of the user, so that only the generated .gitignore applies.
+git_status() {
+  git -c core.excludesFile=/dev/null status --porcelain --untracked-files=all "$@"
+}
+
+if [ ! -f .gitignore ]; then
+  echo "ERROR: the generated project has no .gitignore." >&2
+  exit 1
+fi
+
+ignored_files="$(git_status --ignored | grep '^!!' || true)"
+if [ -n "$ignored_files" ]; then
+  echo "ERROR: the generated .gitignore ignores files of the template:" >&2
+  echo "$ignored_files" >&2
+  exit 1
+fi
+
+status_before_build="$(git_status)"
 sbt_log="$work_dir/sbt.log"
 sbt -batch "test; scalafmtSbtCheck; scalafmtCheckAll" 2>&1 | tee "$sbt_log"
 
@@ -44,5 +63,12 @@ fi
 
 if grep -q 'several versions of the Scala standard library' "$sbt_log"; then
   echo "ERROR: the classpath of the generated build has more than one Scala standard library. Check it with sbt \"reload plugins; dependencyTree\". See $sbt_log" >&2
+  exit 1
+fi
+
+status_after_build="$(git_status)"
+if [ "$status_before_build" != "$status_after_build" ]; then
+  echo "ERROR: git status shows files that the build made or changed. Add them to the .gitignore of the template:" >&2
+  diff <(echo "$status_before_build") <(echo "$status_after_build") >&2 || true
   exit 1
 fi
