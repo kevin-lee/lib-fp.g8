@@ -1,2 +1,3 @@
-update: [ 'update/**', 'dependabot/**' ]
-pr: '**'
+# actions/labeler config. head-branch takes regular expressions that are tested against the PR branch name.
+pr:
+  - head-branch: [ '.*' ]

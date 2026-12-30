@@ -1,18 +1,20 @@
 name: "PR Labeler"
 on:
-  pull_request_target:
+  # Not pull_request_target: GitHub blocks it by default in public repositories, and the run ends with startup_failure.
+  pull_request:
     types: [ opened, reopened, edited ]
-
-permissions:
-  contents: read
-  pull-requests: write
 
 jobs:
   pr-labeler:
+    # Skip pull requests from forks: their GITHUB_TOKEN is read-only, so the action cannot add labels.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
-      - uses: TimonVS/pr-labeler-action@v5
+      # No checkout: actions/labeler reads the config through the API. With pull_request, the config comes from
+      # the merge commit of the pull request.
+      - uses: actions/labeler@v7
         with:
           configuration-path: .github/pr-labeler.yml
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
