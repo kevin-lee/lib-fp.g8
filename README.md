@@ -59,8 +59,6 @@ git init
 sbt test
 ```
 
-The template does not generate a `.gitignore` file. Add one that has at least `target/` before you commit.
-
 Run these commands in the sbt shell:
 
 | Command | What it does |
@@ -78,6 +76,7 @@ Run these commands in the sbt shell:
 ```
 my-lib/
 ├── build.sbt
+├── .gitignore
 ├── .scalafmt.conf
 ├── .scalafix-scala2.conf
 ├── .scalafix-scala3.conf
